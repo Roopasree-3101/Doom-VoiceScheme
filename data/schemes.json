@@ -51,6 +51,7 @@
     "how_to_apply": "Visit your local Common Service Centre (CSC) or Gram Panchayat office with land documents, or register on pmkisan.gov.in.",
     "how_to_apply_hi": "अपने नजदीकी सीएससी सेंटर या ग्राम पंचायत जाएं या pmkisan.gov.in पर ऑनलाइन आवेदन करें।",
     "how_to_apply_te": "మీ గ్రామ సచివాలయం లేదా రైతు సేవా కేంద్రం (CSC) లో ఆధార్ మరియు పట్టాబుక్ తో దరఖాస్తు చేసుకోండి.",
+    "official_portal": "https://pmkisan.gov.in",
     "level": "Central"
   },
   {
@@ -102,6 +103,7 @@
     "how_to_apply": "Visit any government hospital or empaneled private hospital with your Ration Card and Aadhaar to generate your free Ayushman Card.",
     "how_to_apply_hi": "किसी भी सरकारी अस्पताल या सीएससी केंद्र में राशन कार्ड और आधार दिखाकर अपना कार्ड बनवाएं।",
     "how_to_apply_te": "ఏదైనా ప్రభుత్వ ఆసుపత్రి లేదా నెట్‌వర్క్ ఆసుపత్రిలో రేషన్ కార్డు చూపి ఉచితంగా ఆయుష్మాన్ కార్డు పొందండి.",
+    "official_portal": "https://pmjay.gov.in",
     "level": "Central"
   },
   {
@@ -156,6 +158,7 @@
     "how_to_apply": "Notify bank or crop insurance agent within 72 hours of crop loss, or apply via the nearest CSC center.",
     "how_to_apply_hi": "नुकसान के 72 घंटे के अंदर अपनी बैंक शाखा या सीएससी केंद्र में दावा दर्ज करें।",
     "how_to_apply_te": "పంట నష్టం జరిగిన వెంటనే మీ బ్యాంక్ లేదా రైతు భరోసా కేంద్రంలో దరఖాస్తు సమర్పించండి.",
+    "official_portal": "https://pmfby.gov.in",
     "level": "Central"
   },
   {
@@ -210,6 +213,7 @@
     "how_to_apply": "Submit physical application form to local Gram Panchayat / Municipal office or Village Revenue Officer (VRO).",
     "how_to_apply_hi": "ग्राम पंचायत सचिव या ब्लॉक विकास अधिकारी (BDO) के कार्यालय में फॉर्म जमा करें।",
     "how_to_apply_te": "గ్రామ వార్డు సచివాలయంలో లేదా మండల పరిషత్ కార్యాలయంలో దరఖాస్తు సమర్పించండి.",
+    "official_portal": "https://nsap.nic.in",
     "level": "Central & State"
   },
   {
@@ -264,6 +268,7 @@
     "how_to_apply": "Apply through your Gram Panchayat secretary, Block Development Officer (BDO), or Ward Office.",
     "how_to_apply_hi": "ग्राम पंचायत सचिव या वार्ड कार्यालय में आवेदन पत्र जमा करें।",
     "how_to_apply_te": "మీ గ్రామ సచివాలయం లేదా మున్సిపల్ వార్డు కార్యాలయంలో ఆధార్ తో దరఖాస్తు చేయండి.",
+    "official_portal": "https://nsap.nic.in",
     "level": "Central & State"
   },
   {
@@ -318,6 +323,7 @@
     "how_to_apply": "Visit your Gram Panchayat secretary to verify your name in the PMAY beneficiary list.",
     "how_to_apply_hi": "ग्राम पंचायत सचिव या ग्राम सभा से संपर्क कर आवास सूची में नाम सत्यापित कराएं।",
     "how_to_apply_te": "గ్రామ సచివాలయం పంచాయతీ కార్యదర్శిని సంప్రదించి లబ్ధిదారుల జాబితాలో నమోదు చేసుకోండి.",
+    "official_portal": "https://pmayg.nic.in",
     "level": "Central"
   },
   {
@@ -372,6 +378,7 @@
     "how_to_apply": "Visit any Common Service Centre (CSC) with your trade tools for biometric registration and skill verification.",
     "how_to_apply_hi": "किसी भी सीएससी (CSC) केंद्र पर जाकर बायोमेट्रिक सत्यापन के साथ मुफ्त पंजीकरण कराएं।",
     "how_to_apply_te": "ఏదైనా కామన్ సర్వీస్ సెంటర్ (CSC) లేదా గ్రామ సచివాలయానికి వెళ్లి బయోమెట్రిక్ ద్వారా నమోదు చేసుకోండి.",
+    "official_portal": "https://pmvishwakarma.gov.in",
     "level": "Central"
   },
   {
@@ -429,6 +436,7 @@
     "how_to_apply": "Apply online on National Scholarship Portal (scholarships.gov.in) or state portals (Jnanabhumi, SSP).",
     "how_to_apply_hi": "राष्ट्रीय छात्रवृत्ति पोर्टल (scholarships.gov.in) या राज्य पोर्टल पर ऑनलाइन आवेदन करें।",
     "how_to_apply_te": "రాష్ట్ర స్కాలర్‌షిప్ పోర్టల్ (జ్ఞానభూమి / ఈ-పాస్) లో లేదా scholarships.gov.in లో ఆన్‌లైన్ లో దరఖాస్తు చేయండి.",
+    "official_portal": "https://scholarships.gov.in",
     "level": "Central & State"
   },
   {
@@ -483,6 +491,7 @@
     "how_to_apply": "Approach any commercial bank, Regional Rural Bank (RRB), or apply online via udyamimitra.in.",
     "how_to_apply_hi": "अपने नजदीकी सरकारी बैंक शाखा में संपर्क करें या udyamimitra.in पर आवेदन करें।",
     "how_to_apply_te": "మీ సమీపంలోని ఏదైనా బ్యాంకు శాఖను సంప్రదించండి లేదా udyamimitra.in లో దరఖాస్తు చేసుకోండి.",
+    "official_portal": "https://www.mudra.org.in",
     "level": "Central"
   },
   {
@@ -537,6 +546,7 @@
     "how_to_apply": "Submit an oral or written request for Job Card at your local Gram Panchayat office.",
     "how_to_apply_hi": "अपनी ग्राम पंचायत में जाकर जॉब कार्ड बनवाने के लिए आवेदन दें।",
     "how_to_apply_te": "మీ గ్రామ పంచాయతీ కార్యాలయంలో లేదా ఫీల్డ్ అసిస్టెంట్‌ని సంప్రదించి జాబ్ కార్డు పొందండి.",
+    "official_portal": "https://nrega.nic.in",
     "level": "Central"
   },
   {
@@ -588,6 +598,7 @@
     "how_to_apply": "Submit filled form along with BPL ration card copy at any local LPG distributor (Indane, BharatGas, HP Gas).",
     "how_to_apply_hi": "अपने नजदीकी गैस एजेंसी (इंडेन, भारत गैस, एचपी) में राशन कार्ड की कॉपी के साथ जमा करें।",
     "how_to_apply_te": "మీ సమీపంలోని గ్యాస్ ఏజెన్సీ (ఇండేన్, భారత్ గ్యాస్, హెచ్‌పీ) కార్యాలయంలో రేషన్ కార్డుతో దరఖాస్తు చేయండి.",
+    "official_portal": "https://www.pmujjwalayojana.com",
     "level": "Central"
   },
   {
@@ -642,6 +653,7 @@
     "how_to_apply": "Open account with minimum ₹250 deposit at any local Post Office or authorized commercial bank branch.",
     "how_to_apply_hi": "अपने नजदीकी डाकघर (Post Office) या अधिकृत बैंक शाखा में ₹250 जमा कर खाता खुलवाएं।",
     "how_to_apply_te": "మీ సమీపంలోని పోస్టాఫీసు లేదా జాతీయ బ్యాంకు శాఖలో ₹250 డిపాజిట్ చేసి ఖాతా తెరవండి.",
+    "official_portal": "https://www.nsiindia.gov.in",
     "level": "Central"
   }
 ]

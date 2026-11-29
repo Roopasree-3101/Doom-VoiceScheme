@@ -48,7 +48,7 @@ def match_schemes(all_schemes: List[Dict[str, Any]], entities: Dict[str, Any]) -
             score += 7
         if "labor" in user_cats and scheme["id"] == "mgnrega":
             score += 7
-        if "gas" in user_cats and scheme["id"] == "pm_ujjwala":
+        if "gas" in user_cats and scheme["id"] == "ujjwala_yojana":
             score += 7
             
         if score > 0:
