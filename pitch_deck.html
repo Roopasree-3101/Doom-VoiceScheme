@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>VoiceScheme — Pitch Deck | Build for Bharat 2026</title>
+<style>
+
+  /* ── RESET & BASE ─────────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #0a0f1e;
+    color: #f1f5f9;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* ── PRINT SETTINGS ───────────────────────────────────────── */
+  @page {
+    size: A4 landscape;
+    margin: 0;
+  }
+  @media print {
+    body { background: #0a0f1e !important; }
+    .slide {
+      page-break-after: always;
+      page-break-inside: avoid;
+      box-shadow: none !important;
+      margin: 0 !important;
+      border-radius: 0 !important;
+    }
+    .print-instructions { display: none !important; }
+  }
+
+  /* ── PRINT BANNER (screen only) ───────────────────────────── */
+  .print-instructions {
+    background: linear-gradient(135deg, #f97316, #ea580c);
+    color: #fff;
+    text-align: center;
+    padding: 14px 20px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+  }
+  .print-instructions span {
+    background: rgba(255,255,255,0.2);
+    border-radius: 6px;
+    padding: 2px 10px;
+    margin: 0 4px;
+    font-family: monospace;
+    font-size: 14px;
+  }
+
+  /* ── SLIDE WRAPPER ────────────────────────────────────────── */
+  .deck {
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 32px 24px 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .slide {
+    background: linear-gradient(160deg, #1e293b 0%, #0f172a 100%);
+    border: 1px solid #334155;
+    border-radius: 20px;
+    padding: 52px 60px;
+    min-height: 520px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* decorative top bar */
+  .slide::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #f97316, #fb923c, #10b981);
+  }
+
+  /* slide number */
+  .slide-num {
+    position: absolute;
+    top: 22px;
+    right: 32px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #475569;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* ── TYPOGRAPHY ───────────────────────────────────────────── */
+  .tag {
+    display: inline-block;
+    background: rgba(249,115,22,0.15);
+    color: #fb923c;
+    border: 1px solid rgba(249,115,22,0.35);
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+
+  h1 {
+    font-size: 44px;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.1;
+    letter-spacing: -1px;
+    margin-bottom: 10px;
+  }
+  h1 span { color: #f97316; }
+
+  h2 {
+    font-size: 28px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+  h2 span { color: #f97316; }
+
+  h3 {
+    font-size: 13px;
+    font-weight: 700;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin: 24px 0 10px;
+  }
+
+  p {
+    color: #cbd5e1;
+    font-size: 15px;
+    line-height: 1.75;
+    margin-bottom: 10px;
+  }
+
+  .subtitle {
+    font-size: 17px;
+    color: #94a3b8;
+    margin-bottom: 6px;
+  }
+
+  .quote {
+    border-left: 3px solid #f97316;
+    padding: 12px 20px;
+    background: rgba(249,115,22,0.07);
+    border-radius: 0 10px 10px 0;
+    color: #e2e8f0;
+    font-size: 15px;
+    font-style: italic;
+    margin: 18px 0;
+    line-height: 1.7;
+  }
+
+  /* ── TITLE SLIDE ──────────────────────────────────────────── */
+  .title-slide {
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 560px;
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 60%, #0c1a0e 100%);
+  }
+
+  .title-slide .mic-icon {
+    width: 72px;
+    height: 72px;
+    background: linear-gradient(135deg, #f97316, #ea580c, #10b981);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    margin-bottom: 28px;
+    box-shadow: 0 8px 30px rgba(249,115,22,0.4);
+  }
+
+  .meta-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 28px;
+  }
+
+  .meta-pill {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 7px 16px;
+    font-size: 12px;
+    color: #94a3b8;
+    font-weight: 600;
+  }
+  .meta-pill b { color: #e2e8f0; }
+
+  /* ── CARDS / GRID ─────────────────────────────────────────── */
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 10px;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-top: 10px;
+  }
+
+  .card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid #334155;
+    border-radius: 14px;
+    padding: 20px 20px 18px;
+  }
+  .card.orange { border-color: rgba(249,115,22,0.4); }
+  .card.green  { border-color: rgba(16,185,129,0.4); }
+  .card.blue   { border-color: rgba(99,102,241,0.4); }
+
+  .card-icon {
+    font-size: 26px;
+    margin-bottom: 10px;
+    display: block;
+  }
+  .card h4 {
+    font-size: 14px;
+    font-weight: 800;
+    color: #f1f5f9;
+    margin-bottom: 6px;
+  }
+  .card p {
+    font-size: 12.5px;
+    color: #94a3b8;
+    margin: 0;
+    line-height: 1.6;
+  }
+  .card .amount {
+    font-size: 20px;
+    font-weight: 900;
+    color: #10b981;
+    margin-bottom: 4px;
+    display: block;
+  }
+
+  /* ── BARRIER BOXES ────────────────────────────────────────── */
+  .barrier {
+    background: rgba(239,68,68,0.07);
+    border: 1px solid rgba(239,68,68,0.3);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+  }
+  .barrier h4 {
+    font-size: 13px;
+    font-weight: 800;
+    color: #fca5a5;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 5px;
+  }
+  .barrier p { font-size: 13.5px; color: #cbd5e1; margin: 0; }
+
+  /* ── STEP FLOW ────────────────────────────────────────────── */
+  .steps {
+    display: flex;
+    gap: 0;
+    margin: 18px 0;
+    align-items: stretch;
+  }
+  .step {
+    flex: 1;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid #334155;
+    border-radius: 14px;
+    padding: 22px 18px;
+    text-align: center;
+    position: relative;
+  }
+  .step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(135deg, #f97316, #ea580c);
+    border-radius: 50%;
+    font-size: 14px;
+    font-weight: 900;
+    color: #fff;
+    margin-bottom: 10px;
+  }
+  .step h4 { font-size: 14px; font-weight: 800; color: #fff; margin-bottom: 6px; }
+  .step p  { font-size: 12px; color: #94a3b8; margin: 0; line-height: 1.5; }
+  .arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    flex-shrink: 0;
+    color: #f97316;
+    font-size: 22px;
+    font-weight: 900;
+  }
+
+  /* ── TABLE ────────────────────────────────────────────────── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 13px;
+  }
+  thead tr {
+    background: rgba(249,115,22,0.15);
+  }
+  thead th {
+    padding: 10px 14px;
+    text-align: left;
+    color: #fb923c;
+    font-weight: 800;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    border-bottom: 1px solid #334155;
+  }
+  tbody tr {
+    border-bottom: 1px solid rgba(51,65,85,0.6);
+    transition: background 0.2s;
+  }
+  tbody tr:last-child { border-bottom: none; }
+  tbody td {
+    padding: 10px 14px;
+    color: #cbd5e1;
+    vertical-align: top;
+  }
+  tbody td:first-child { color: #f1f5f9; font-weight: 700; }
+  .badge {
+    display: inline-block;
+    background: rgba(16,185,129,0.15);
+    color: #34d399;
+    border: 1px solid rgba(16,185,129,0.3);
+    border-radius: 6px;
+    padding: 1px 8px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  /* ── PHASE BLOCKS ─────────────────────────────────────────── */
+  .phase {
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin-bottom: 14px;
+    border: 1px solid;
+  }
+  .phase-1 { background: rgba(249,115,22,0.07); border-color: rgba(249,115,22,0.3); }
+  .phase-2 { background: rgba(99,102,241,0.07); border-color: rgba(99,102,241,0.3); }
+  .phase-3 { background: rgba(16,185,129,0.07); border-color: rgba(16,185,129,0.3); }
+
+  .phase-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .phase-header h4 {
+    font-size: 15px;
+    font-weight: 900;
+    color: #fff;
+  }
+  .phase-time {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.08);
+    color: #94a3b8;
+  }
+  .phase p { font-size: 13px; color: #94a3b8; margin: 0; line-height: 1.6; }
+  .phase b { color: #e2e8f0; }
+
+  /* ── METRIC BOXES ─────────────────────────────────────────── */
+  .metric-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-top: 14px;
+  }
+  .metric {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid #334155;
+    border-radius: 14px;
+    padding: 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .metric-icon {
+    font-size: 28px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .metric h4 {
+    font-size: 22px;
+    font-weight: 900;
+    color: #10b981;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .metric p { font-size: 12.5px; color: #94a3b8; margin: 0; }
+
+  /* ── DEPENDENCY ROWS ──────────────────────────────────────── */
+  .dep-row {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(51,65,85,0.5);
+  }
+  .dep-row:last-child { border-bottom: none; }
+  .dep-label {
+    width: 180px;
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 800;
+    color: #fb923c;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding-top: 2px;
+  }
+  .dep-content { flex: 1; }
+  .dep-primary {
+    font-size: 13.5px;
+    color: #e2e8f0;
+    margin-bottom: 3px;
+    font-weight: 600;
+  }
+  .dep-fallback {
+    font-size: 12px;
+    color: #64748b;
+  }
+  .dep-fallback b { color: #94a3b8; }
+
+  /* ── PERSONA CARDS ────────────────────────────────────────── */
+  .persona {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid #334155;
+    border-radius: 14px;
+    padding: 18px;
+    text-align: center;
+  }
+  .persona .emoji { font-size: 30px; display: block; margin-bottom: 8px; }
+  .persona h4 { font-size: 14px; font-weight: 800; color: #fff; margin-bottom: 2px; }
+  .persona .role { font-size: 11px; color: #f97316; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+  .persona p { font-size: 11.5px; color: #94a3b8; margin: 0; line-height: 1.5; }
+
+  /* ── BEFORE/AFTER ─────────────────────────────────────────── */
+  .compare {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 16px;
+    align-items: center;
+    margin-top: 14px;
+  }
+  .before-col, .after-col {
+    border-radius: 14px;
+    padding: 20px;
+  }
+  .before-col {
+    background: rgba(239,68,68,0.07);
+    border: 1px solid rgba(239,68,68,0.25);
+  }
+  .after-col {
+    background: rgba(16,185,129,0.07);
+    border: 1px solid rgba(16,185,129,0.25);
+  }
+  .compare-title {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+  }
+  .before-col .compare-title { color: #f87171; }
+  .after-col  .compare-title { color: #34d399; }
+  .compare-row {
+    font-size: 13px;
+    color: #cbd5e1;
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .compare-row:last-child { border-bottom: none; }
+  .compare-row .dot { width: 6px; height: 6px; border-radius: 50%;
+    flex-shrink: 0; }
+  .before-col .dot { background: #f87171; }
+  .after-col  .dot { background: #34d399; }
+  .vs-arrow {
+    text-align: center;
+    font-size: 28px;
+    color: #f97316;
+    font-weight: 900;
+  }
+
+  /* ── TECH STACK ───────────────────────────────────────────── */
+  .stack-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .stack-item {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .stack-item .s-icon { font-size: 20px; flex-shrink: 0; }
+  .stack-item .s-name { font-size: 13px; font-weight: 700; color: #e2e8f0; }
+  .stack-item .s-role { font-size: 11px; color: #64748b; }
+
+  /* ── COMPLIANCE CHECKLIST ─────────────────────────────────── */
+  .checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .check-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: rgba(16,185,129,0.06);
+    border: 1px solid rgba(16,185,129,0.2);
+    border-radius: 10px;
+    padding: 12px 16px;
+  }
+  .check-tick {
+    width: 24px; height: 24px;
+    background: rgba(16,185,129,0.2);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; flex-shrink: 0; color: #34d399; font-weight: 900;
+  }
+  .check-row span { font-size: 13.5px; color: #e2e8f0; font-weight: 600; }
+  .check-row small { font-size: 12px; color: #64748b; display: block; margin-top: 1px; }
+
+  /* ── FOOTER ───────────────────────────────────────────────── */
+  .slide-footer {
+    position: absolute;
+    bottom: 20px;
+    left: 60px;
+    right: 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: #334155;
+    border-top: 1px solid #1e293b;
+    padding-top: 10px;
+  }
+
+</style>
+</head>
+<body>
+
+<!-- PRINT INSTRUCTIONS BANNER -->
+<div class="print-instructions">
+  📄 To save as PDF: Press <span>Ctrl + P</span> → Change destination to <span>Save as PDF</span> → Layout: <span>Landscape</span> → Click Save
+</div>
+
+<div class="deck">
+
+  <!-- ═══════════════════════════════════════════════
+       SLIDE 0 — TITLE
+  ════════════════════════════════════════════════ -->
+  <div class="slide title-slide">
+    <div class="slide-num">01 / 09</div>
+    <div class="mic-icon">🎙️</div>
+    <div class="tag">Build for Bharat · Round 2 · Public Infrastructure & Civic Services</div>
+    <h1>Voice<span>Scheme</span></h1>
+    <p class="subtitle">Multilingual Voice-First Welfare Discovery for India</p>
+    <div class="quote" style="max-width:620px; margin-top:18px;">
+      "Unlocking Bharat's Civic Welfare Through the Power of Voice — No Typing. No Forms. No Middlemen."
+    </div>
+    <div class="meta-row">
+      <div class="meta-pill"><b>Hackathon</b> &nbsp;Scaler × Wispr Flow — Build for Bharat 2026</div>
+      <div class="meta-pill"><b>Author</b> &nbsp;Roopa Sree</div>
+      <div class="meta-pill"><b>Theme</b> &nbsp;Public Infrastructure & Civic Services</div>
+      <div class="meta-pill"><b>Stack</b> &nbsp;Python · Flask · gTTS · Web Speech API · Docker</div>
+    </div>
+    <div class="slide-footer">
+      <span>VoiceScheme — Doom-VoiceScheme</span>
+      <span>Scaler × Wispr Flow Hackathon 2026</span>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       SLIDE 1 — THE PROBLEM
+  ════════════════════════════════════════════════ -->
+  <div class="slide">
+    <div class="slide-num">02 / 09</div>
+    <div class="tag">The Problem</div>
+    <h2>₹1.5 Lakh Crore Allocated.<br><span>Crores of Citizens Still Excluded.</span></h2>
+    <p style="margin-bottom:20px; color:#94a3b8;">Every year India's government allocates massive welfare funds — yet the people who need them most cannot reach them because of three hard barriers.</p>
+
+    <div class="barrier">
+      <h4>🚧 Barrier 1 — Literacy &amp; Language</h4>
+      <p>Existing portals like myscheme.gov.in require English forms, dropdown filters, and bureaucratic terminology that <b style="color:#fca5a5;">300+ million rural citizens</b> simply cannot navigate.</p>
+    </div>
+    <div class="barrier">
+      <h4>🚧 Barrier 2 — Exploitation by Middlemen</h4>
+      <p>Illiterate citizens pay <b style="color:#fca5a5;">₹200 – ₹1,000</b> to cyber café agents just to find out what schemes they qualify for. Many are misdirected or extorted entirely.</p>
+    </div>
+    <div class="barrier">
+      <h4>🚧 Barrier 3 — Eligibility Complexity</h4>
+      <p>Schemes have precise rules — landholding limits, income ceilings, age brackets — that citizens <b style="color:#fca5a5;">cannot translate</b> into government database filters by themselves.</p>
+    </div>
+
+    <div class="slide-footer">
+      <span>VoiceScheme — Doom-VoiceScheme</span>
+      <span>The Problem</span>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       SLIDE 2 — THE SOLUTION
+  ════════════════════════════════════════════════ -->
+  <div class="slide">
+    <div class="slide-num">03 / 09</div>
+    <div class="tag">The Solution</div>
+    <h2>Speak Your Situation.<br><span>Discover Your Rights.</span></h2>
+    <div class="quote">Citizens tap one microphone button, speak naturally in their mother tongue, and VoiceScheme speaks back — with their exact eligible schemes, documents needed, and how to apply.</div>
+
+    <div class="steps" style="gap:10px; margin:22px 0;">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h4>🎙️ Speak</h4>
+        <p>Citizen taps microphone & speaks freely in Hindi, Telugu, Tamil or English about their occupation, family & situation</p>
+      </div>
+      <div class="arrow">→</div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h4>🧠 Match</h4>
+        <p>Offline Indic NLP extracts occupation, land size, income, gender & distress — zero API keys, runs in &lt;300ms</p>
+      </div>
+      <div class="arrow">→</div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h4>🔊 Receive</h4>
+        <p>Spoken voice reply + visual scheme cards with eligibility checklist, documents needed & official apply links</p>
+      </div>
+    </div>
+
+    <div class="card orange" style="margin-top:4px;">
+      <p style="font-size:13px; margin:0; color:#e2e8f0;">
+        <b style="color:#fb923c;">Real Example:</b> &nbsp;"I am a small farmer with 2 acres in Karnataka. My paddy crop was damaged by rains."
+        &nbsp;→&nbsp; Extracts: Farmer · 2 acres · Crop loss
+        &nbsp;→&nbsp; Returns: <b style="color:#34d399;">PM Fasal Bima + PM Kisan</b> &nbsp;in under 2 seconds.
+      </p>
+    </div>
+    <div class="slide-footer">
+      <span>VoiceScheme — Doom-VoiceScheme</span>
+      <span>The Solution</span>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       SLIDE 3 — TARGET USERS
+  ════════════════════════════════════════════════ -->
+  <div class="slide">
+    <div class="slide-num">04 / 09</div>
+    <div class="tag">Target Users</div>
+    <h2>Who Uses <span>VoiceScheme</span>?</h2>
+    <p style="color:#94a3b8; margin-bottom:18px;">Five real citizen personas — each representing tens of millions of Indians who are currently excluded from their own welfare entitlements.</p>
+
+    <div class="grid-3" style="margin-bottom:16px;">
+      <div class="persona">
+        <span class="emoji">👨‍🌾</span>
+        <h4>Raju, 42</h4>
+        <div class="role">Marginal Farmer · Karnataka</div>
+        <p>2 acres paddy. Crop destroyed by rains. Needs PM Fasal Bima & PM Kisan (₹6,000/yr).</p>
+      </div>
+      <div class="persona">
+        <span class="emoji">👩</span>
+        <h4>Lakshmi, 54</h4>
+        <div class="role">Rural Widow · Uttar Pradesh</div>
+        <p>Husband passed. Kachha house. BPL family. Needs Widow Pension & PM Awas Yojana.</p>
+      </div>
+      <div class="persona">
+        <span class="emoji">🔨</span>
+        <h4>Bhaskar, 35</h4>
+        <div class="role">Carpenter · Andhra Pradesh</div>
+        <p>Family trade. Needs ₹15,000 tool kit + ₹3L loan. PM Vishwakarma & PM Mudra.</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="persona">
+        <span class="emoji">👴</span>
+        <h4>Govind, 67</h4>
+        <div class="role">Senior Citizen · Bihar</div>
+        <p>Lives alone. No income. BPL. Needs Old Age Pension & Ayushman Bharat (₹5L health cover).</p>
+      </div>
+      <div class="persona">
+        <span class="emoji">🎓</span>
+        <h4>Priya, 19</h4>
+        <div class="role">First-Gen Student · Tamil Nadu</div>
+        <p>SC family. College fees unaffordable. Needs Post-Matric Scholarship — 100% fee reimbursement.</p>
+      </div>
+    </div>
+
+    <h3>Market Size</h3>
+    <table>
+      <thead><tr><th>Market</th><th>Description</th><th>Size</th></tr></thead>
+      <tbody>
+        <tr><td>TAM</td><td>All citizens eligible for at least one welfare scheme</td><td><span class="badge">900 Million+</span></td></tr>
+        <tr><td>SAM</td><td>Internet users struggling with English & typing</td><td><span class="badge">350 Million+</span></td></tr>
+        <tr><td>SOM (18 months)</td><td>Rural citizens reachable via CSC kiosks</td><td><span class="badge">25 Million</span></td></tr>
+      </tbody>
+    </table>
+    <div class="slide-footer">
+      <span>VoiceScheme — Doom-VoiceScheme</span>
+      <span>Target Users & Market</span>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       SLIDE 4 — WHAT IT DEPENDS ON
+  ════════════════════════════════════════════════ -->
+  <div class="slide">
+    <div class="slide-num">05 / 09</div>
+    <div class="tag">Dependencies & Resilience</div>
+    <h2>What It Depends On —<br><span>And What Happens If It Fails</span></h2>
+    <div class="quote">Every dependency has a fallback. The core NLP engine has zero external dependencies — it runs fully offline, forever, at zero cost.</div>
+
+    <div class="dep-row">
+      <div class="dep-label">🎤 Speech-to-Text</div>
+      <div class="dep-content">
+        <div class="dep-primary">Web Speech API (webkitSpeechRecognition) — in-browser, zero latency, free</div>
+        <div class="dep-fallback"><b>Upgrade path:</b> Bhashini API / OpenAI Whisper — plug-and-play swap for noisy rural environments</div>
+      </div>
+    </div>
+    <div class="dep-row">
+      <div class="dep-label">🧠 NLP Engine</div>
+      <div class="dep-content">
+        <div class="dep-primary">Custom Offline Deterministic Engine — 1,200+ Indic vocabulary entries, runs on CPU only, &lt;300ms</div>
+        <div class="dep-fallback"><b>No fallback needed</b> — zero external dependencies. Works with no internet, no API, no cost.</div>
+      </div>
+    </div>
+    <div class="dep-row">
+      <div class="dep-label">🔊 Text-to-Speech</div>
+      <div class="dep-content">
+        <div class="dep-primary">gTTS (Google TTS free tier) — authentic regional Indic accent MP3 audio</div>
+        <div class="dep-fallback"><b>Auto-fallback:</b> Web Speech API SpeechSynthesis — activates in &lt;1 second if gTTS fails or internet is slow</div>
+      </div>
+    </div>
+    <div class="dep-row">
+      <div class="dep-label">📋 Scheme Data</div>
+      <div class="dep-content">
+        <div class="dep-primary">data/schemes.json — 12 verified Government of India schemes, loads in &lt;50ms on any hardware</div>
+        <div class="dep-fallback"><b>Update process:</b> Edit one JSON file. No code changes, no redeployment needed.</div>
+      </div>
+    </div>
+    <div class="dep-row" style="border:none;">
+      <div class="dep-label">🐳 Deployment</div>
+      <div class="dep-content">
+        <div class="dep-primary">Docker + docker-compose — single command: <code style="background:rgba(255,255,255,0.08); padding:1px 7px; border-radius:5px; font-size:13px;">docker compose up</code></div>
+        <div class="dep-fallback"><b>Runs on:</b> ₹30 Android phone browser · Village kiosk Raspberry Pi · Cloud server — identical experience</div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>VoiceScheme — Doom-VoiceScheme</span>
+      <span>Dependencies & Resilience</span>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       SLIDE 5 — LAUNCH PLAN
+  ════════════════════════════════════════════════ -->
+  <div class="slide">
+    <div class="slide-num">06 / 09</div>
+    <div class="tag">Launch Plan</div>
+    <h2>From Prototype to<br><span>National Deployment — 3 Phases</span></h2>
+
+    <div class="phase phase-1" style="margin-top:20px;">
+      <div class="phase-header">
+        <h4>🏘️ Phase 1 — Kiosk & Gram Panchayat Deployment</h4>
+        <span class="phase-time">Months 1 – 3</span>
+      </div>
+      <p>Deploy VoiceScheme as a browser bookmark on <b>500+ Common Service Centre (CSC) kiosk PCs</b> across Andhra Pradesh, Telangana, and Uttar Pradesh. Village Level Entrepreneurs (VLEs) assist citizens — one tap, one sentence, scheme discovered. <b>Goal: 50,000 guided discoveries in 90 days.</b></p>
+    </div>
+
+    <div class="phase phase-2">
+      <div class="phase-header">
+        <h4>💬 Phase 2 — WhatsApp Voice Bot Integration</h4>
+        <span class="phase-time">Months 4 – 6</span>
+      </div>
+      <p>Citizen sends a <b>10-second WhatsApp voice note</b> describing their situation. VoiceScheme replies with a voice note listing top 3 eligible schemes + documents needed. Powered by Twilio / Gupshup WhatsApp API. <b>Goal: 500,000 monthly active users.</b></p>
+    </div>
+
+    <div class="phase phase-3">
+      <div class="phase-header">
+        <h4>📞 Phase 3 — Toll-Free IVR Voice Line</h4>
+        <span class="phase-time">Months 7 – 12</span>
+      </div>
+      <p>Citizen dials a <b>free 1800-xxx number</b> on any basic phone (JioBharat / 2G). Speaks their query over a standard call. Hears scheme eligibility details read back by IVR. <b>No internet, no app, no smartphone required.</b> Bridges the last mile for 250 million feature-phone users.</p>
+    </div>
+    <div class="slide-footer">
+      <span>VoiceScheme — Doom-VoiceScheme</span>
+      <span>Launch Plan</span>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       SLIDE 6 — IMPACT & METRICS
+  ════════════════════════════════════════════════ -->
+  <div class="slide">
+    <div class="slide-num">07 / 09</div>
+    <div class="tag">Impact & Success Metrics</div>
+    <h2>Measuring What <span>Actually Matters</span></h2>
+    <div class="quote">North Star Metric: Number of citizens who enrolled in a welfare scheme without paying a bribe — guided entirely by VoiceScheme.</div>
+
+    <div class="metric-grid">
+      <div class="metric">
+        <div class="metric-icon">👥</div>
+        <div>
+          <h4>1 Million+</h4>
+          <p>Citizens guided to their eligible schemes in Year 1</p>
+        </div>
+      </div>
+      <div class="metric">
+        <div class="metric-icon">💰</div>
+        <div>
+          <h4>₹200 Cr+</h4>
+          <p>Legitimate DBT welfare benefits unlocked for citizens</p>
+        </div>
+      </div>
+      <div class="metric">
+        <div class="metric-icon">⏱️</div>
+        <div>
+          <h4>45 Seconds</h4>
+          <p>Average discovery time, down from 3 hours of travel & queuing</p>
+        </div>
+      </div>
+      <div class="metric">
+        <div class="metric-icon">🏘️</div>
+        <div>
+          <h4>500 CSCs</h4>
+          <p>Gram Panchayats and kiosks onboarded in first 3 months</p>
+        </div>
+      </div>
+    </div>
+
+    <h3>Secondary Metrics Tracked</h3>
+    <table>
+      <thead><tr><th>Metric</th><th>Why It Matters</th></tr></thead>
+      <tbody>
+        <tr><td>Scheme match accuracy rate</td><td>Ensures citizens get correct, not generic, results</td></tr>
+        <tr><td>Audio response completion rate</td><td>Measures whether citizens listen all the way through</td></tr>
+        <tr><td>Agent / middleman fee savings per user</td><td>Directly measures corruption elimination</td></tr>
+        <tr><td>Language distribution of queries</td><td>Guides vocabulary and regional expansion priorities</td></tr>
+      </tbody>
+    </table>
+    <div class="slide-footer">
+      <span>VoiceScheme — Doom-VoiceScheme</span>
+      <span>Impact & Metrics</span>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       SLIDE 7 — TECHNOLOGY & COMPLIANCE
+  ════════════════════════════════════════════════ -->
+  <div class="slide">
+    <div class="slide-num">08 / 09</div>
+    <div class="tag">Technology & Hackathon Compliance</div>
+    <h2>Built From Scratch.<br><span>Zero Secret Keys. 100% Offline Core.</span></h2>
+
+    <div class="grid-2" style="margin:18px 0 10px;">
+      <div>
+        <h3>Tech Stack</h3>
+        <div class="stack-grid" style="grid-template-columns: repeat(2,1fr);">
+          <div class="stack-item"><span class="s-icon">🐍</span><div><div class="s-name">Python 3 · Flask</div><div class="s-role">Backend & API server</div></div></div>
+          <div class="stack-item"><span class="s-icon">🧠</span><div><div class="s-name">Custom NLP Engine</div><div class="s-role">1,200+ Indic vocab entries</div></div></div>
+          <div class="stack-item"><span class="s-icon">🔊</span><div><div class="s-name">gTTS + Web Speech</div><div class="s-role">Regional TTS with fallback</div></div></div>
+          <div class="stack-item"><span class="s-icon">🎨</span><div><div class="s-name">Tailwind CSS · JS</div><div class="s-role">Responsive voice UI</div></div></div>
+          <div class="stack-item"><span class="s-icon">🐳</span><div><div class="s-name">Docker Compose</div><div class="s-role">Single-command deploy</div></div></div>
+          <div class="stack-item"><span class="s-icon">📋</span><div><div class="s-name">schemes.json</div><div class="s-role">12 verified GOI schemes</div></div></div>
+        </div>
+      </div>
+      <div>
+        <h3>Hackathon Compliance Checklist</h3>
+        <div class="checklist">
+          <div class="check-row"><div class="check-tick">✓</div><div><span>Code on Public GitHub</span><small>No secret keys — judges can clone & run instantly</small></div></div>
+          <div class="check-row"><div class="check-tick">✓</div><div><span>YouTube Demo Video</span><small>End-to-end voice flow in 3 languages, under 3 minutes</small></div></div>
+          <div class="check-row"><div class="check-tick">✓</div><div><span>Pitch Deck PDF</span><small>This document — problem, users, dependencies, launch plan</small></div></div>
+          <div class="check-row"><div class="check-tick">✓</div><div><span>Voice-First Core Feature</span><small>Main task done entirely by speaking — no typing required</small></div></div>
+          <div class="check-row"><div class="check-tick">✓</div><div><span>Works End-to-End</span><small>docker compose up → fully working app on port 5000</small></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>VoiceScheme — Doom-VoiceScheme</span>
+      <span>Technology & Compliance</span>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       SLIDE 8 — CLOSING
+  ════════════════════════════════════════════════ -->
+  <div class="slide" style="justify-content:center;">
+    <div class="slide-num">09 / 09</div>
+    <div class="tag">Closing</div>
+    <h2>Why <span>VoiceScheme</span>. Why Now.</h2>
+    <div class="quote" style="margin:20px 0;">
+      India's welfare system has never been more funded or more ambitious. The gap is not money — it is <b>access</b>. The citizen who needs Ayushman Bharat the most is the one who cannot spell it. VoiceScheme closes that gap with the most universal interface ever built — <b>the human voice</b>.
+    </div>
+
+    <div class="compare">
+      <div class="before-col">
+        <div class="compare-title">❌ Before VoiceScheme</div>
+        <div class="compare-row"><span class="dot"></span>3 hours of travel & queuing</div>
+        <div class="compare-row"><span class="dot"></span>₹500 agent fee (often a bribe)</div>
+        <div class="compare-row"><span class="dot"></span>Wrong or irrelevant scheme advised</div>
+        <div class="compare-row"><span class="dot"></span>English form they cannot read</div>
+        <div class="compare-row"><span class="dot"></span>Excluded & exploited</div>
+      </div>
+      <div class="vs-arrow">→</div>
+      <div class="after-col">
+        <div class="compare-title">✅ After VoiceScheme</div>
+        <div class="compare-row"><span class="dot"></span>45 seconds, from anywhere</div>
+        <div class="compare-row"><span class="dot"></span>₹0 — completely free</div>
+        <div class="compare-row"><span class="dot"></span>Verified, ranked, accurate match</div>
+        <div class="compare-row"><span class="dot"></span>Spoken reply in their own language</div>
+        <div class="compare-row"><span class="dot"></span>Informed & empowered</div>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:28px;">
+      <p style="font-size:18px; color:#f1f5f9; font-weight:800; margin-bottom:6px;">
+        "Technology that speaks to everyone — not just those who can type."
+      </p>
+      <p style="color:#64748b; font-size:13px;">
+        Thank you — <b style="color:#f97316;">Scaler × Wispr Flow</b> — for the opportunity to Build for Bharat.
+      </p>
+    </div>
+    <div class="slide-footer">
+      <span>VoiceScheme — Roopa Sree (Doom-VoiceScheme)</span>
+      <span>Scaler × Wispr Flow Hackathon 2026</span>
+    </div>
+  </div>
+
+</div><!-- /deck -->
+</body>
+</html>
